@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>神代系統図 — 天地開闢から日向三代まで（古事記・日本書紀）</title>
+<meta name="description" content="日本書紀を主典拠に、天地開闢（国常立尊）から日向三代（神武天皇前夜）まで59柱の神代系統を整理したインタラクティブ系統図。古事記・一書の異伝をバッジで表示。">
+<meta property="og:title" content="神代系統図 — 天地開闢〜日向三代（59柱）">
+<meta property="og:description" content="日本書紀を主典拠に、古事記・一書の異伝をバッジで示したインタラクティブな神代系統図。">
+<meta property="og:type" content="website">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg1:#ffffff;
+  --bg2:#f5f4f0;
+  --bg3:#eeece7;
+  --tx1:#1a1a18;
+  --tx2:#6b6b63;
+  --tx3:#9c9a92;
+  --bd1:rgba(0,0,0,0.40);
+  --bd2:rgba(0,0,0,0.28);
+  --bd3:rgba(0,0,0,0.13);
+  --r-md:8px;
+  --r-lg:12px;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg1:#1e1e1b;
+    --bg2:#2a2a27;
+    --bg3:#323230;
+    --tx1:#e8e6de;
+    --tx2:#9c9a92;
+    --tx3:#6b6b63;
+    --bd1:rgba(255,255,255,0.40);
+    --bd2:rgba(255,255,255,0.22);
+    --bd3:rgba(255,255,255,0.10);
+  }
+  .badge-hitori{background:#1a1060!important;color:#B5AEFF!important;}
+  .badge-meo_m {background:#0C447C!important;color:#B5D4F4!important;}
+  .badge-meo_f {background:#4A1060!important;color:#E0B5F4!important;}
+  .badge-ko    {background:#0C2E5A!important;color:#A8C8F0!important;}
+  .badge-kojiki{background:#27500A!important;color:#C0DD97!important;}
+  .badge-issho {background:#633806!important;color:#FAC775!important;}
+  .sec-header{filter:brightness(0.72);}
+}
+html{font-size:16px;line-height:1.7;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  background:var(--bg3);
+  color:var(--tx1);
+  min-height:100vh;
+  padding:0 0 60px;
+}
+.site-header{
+  background:var(--bg1);
+  border-bottom:0.5px solid var(--bd3);
+  padding:24px 20px 20px;
+  max-width:900px;
+  margin:0 auto;
+}
+.site-header h1{font-size:20px;font-weight:500;color:var(--tx1);margin-bottom:4px;}
+.site-header p{font-size:12px;color:var(--tx2);}
+.site-header a{color:var(--tx2);font-size:11px;text-decoration:none;border-bottom:0.5px solid var(--bd2);}
+.site-header a:hover{color:var(--tx1);}
+.main{max-width:900px;margin:0 auto;background:var(--bg1);padding:20px 20px 40px;}
+.legend{
+  display:flex;flex-wrap:wrap;gap:8px;
+  padding:12px 0 16px;
+  border-bottom:0.5px solid var(--bd3);
+  margin-bottom:16px;
+}
+.legend-item{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--tx2);}
+.badge{font-size:9px;padding:1px 5px;border-radius:4px;display:inline-block;font-weight:500;}
+.badge-hitori{background:#F0EEFF;color:#534AB7;}
+.badge-meo_m {background:#E6F1FB;color:#0C447C;}
+.badge-meo_f {background:#F5E6FB;color:#7B2FA0;}
+.badge-ko    {background:#E8F1FC;color:#0C447C;}
+.badge-kojiki{background:#EAF3DE;color:#27500A;}
+.badge-issho {background:#FAEEDA;color:#633806;}
+.sec-nav{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 16px;}
+.sec-btn{
+  font-size:11px;padding:5px 11px;
+  border:0.5px solid var(--bd2);
+  border-radius:var(--r-md);
+  cursor:pointer;background:var(--bg2);color:var(--tx2);
+  transition:all .15s;font-family:inherit;
+}
+.sec-btn:hover{border-color:var(--bd1);color:var(--tx1);background:var(--bg1);}
+.sec-section{margin-bottom:24px;}
+.sec-header{
+  font-size:13px;font-weight:500;
+  padding:8px 12px;
+  border-left:3px solid;
+  border-radius:var(--r-md) var(--r-md) 0 0;
+  display:flex;align-items:center;gap:8px;
+}
+.sec-header span{font-size:11px;font-weight:400;opacity:.75;}
+.s0{background:#EEEDFE;color:#534AB7;border-color:#534AB7;}
+.s1{background:#E6F1FB;color:#185FA5;border-color:#185FA5;}
+.s2{background:#E1F5EE;color:#0F6E56;border-color:#0F6E56;}
+.s3{background:#FFF8E1;color:#B57A00;border-color:#B57A00;}
+.s4{background:#EAF3DE;color:#3B6D11;border-color:#3B6D11;}
+.s5{background:#FAEEDA;color:#854F0B;border-color:#854F0B;}
+.s6{background:#FCEBEB;color:#A32D2D;border-color:#A32D2D;}
+.god-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+  gap:6px;padding:8px 0;
+}
+.god-card{
+  border:0.5px solid var(--bd3);
+  border-radius:var(--r-md);
+  padding:8px 10px;
+  cursor:pointer;transition:all .15s;background:var(--bg1);
+}
+.god-card:hover{border-color:var(--bd2);background:var(--bg2);}
+.god-card.active{border-color:var(--bd1);background:var(--bg2);}
+.god-no{font-size:10px;color:var(--tx3);}
+.god-name{font-size:13px;font-weight:500;color:var(--tx1);margin:2px 0;}
+.god-rel{font-size:10px;color:var(--tx2);line-height:1.4;}
+.god-badges{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px;}
+.detail-panel{
+  border:0.5px solid var(--bd2);
+  border-radius:var(--r-lg);
+  padding:16px;margin:4px 0 8px;
+  background:var(--bg2);display:none;
+}
+.detail-panel.open{display:block;}
+.detail-name{font-size:16px;font-weight:500;margin-bottom:10px;color:var(--tx1);}
+.detail-row{display:flex;gap:12px;margin-bottom:6px;font-size:12px;color:var(--tx1);}
+.detail-label{color:var(--tx2);min-width:72px;flex-shrink:0;}
+.detail-sub{
+  font-size:11px;color:var(--tx2);
+  padding:7px 10px;
+  border-left:2px solid var(--bd2);
+  margin-top:6px;
+  background:var(--bg1);
+  border-radius:0 var(--r-md) var(--r-md) 0;
+}
+.intro-note{
+  font-size:11px;color:var(--tx2);
+  padding:8px 12px;
+  border-left:2px solid var(--bd2);
+  margin-bottom:8px;background:var(--bg2);
+}
+.site-footer{
+  max-width:900px;margin:0 auto;
+  padding:20px 20px 0;
+  font-size:11px;color:var(--tx3);
+  border-top:0.5px solid var(--bd3);
+}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+@media(max-width:600px){
+  .god-grid{grid-template-columns:repeat(auto-fill,minmax(115px,1fr));}
+  .site-header h1{font-size:17px;}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <h1>神代系統図</h1>
+  <p>
+    天地開闢（国常立尊）〜 日向三代（神武天皇前夜）&ensp;|&ensp;
+    <a href="https://fmugen.github.io/kotosu-keitou/">歴代天皇系統図（第1代〜）</a> へ続く
+    &ensp;|&ensp;
+    <a href="https://note.com/" id="note-link">じゅげむ由来記</a> に戻る
+  </p>
+</header>
+
+<main class="main">
+  <h2 class="sr-only">日本書紀を主典拠とした神代の神々の系統図。古事記・日本書紀一書の異伝をバッジで表示。59柱。</h2>
+
+  <nav class="sec-nav" id="sec-nav" aria-label="神代区分ナビゲーション"></nav>
+
+  <div class="legend" aria-label="バッジ凡例">
+    <div class="legend-item"><span class="badge badge-hitori">独</span> 独神（性別なし）</div>
+    <div class="legend-item"><span class="badge badge-meo_m">夫</span> 夫神</div>
+    <div class="legend-item"><span class="badge badge-meo_f">妻</span> 妻神</div>
+    <div class="legend-item"><span class="badge badge-ko">子</span> 子・子孫神</div>
+    <div class="legend-item"><span class="badge badge-kojiki">古</span> 古事記に異伝あり</div>
+    <div class="legend-item"><span class="badge badge-issho">一書</span> 日本書紀一書に異伝あり</div>
+  </div>
+
+  <div id="container"></div>
+</main>
+
+<footer class="site-footer">
+  <p>本資料は日本書紀を主典拠とし、古事記・日本書紀一書の異伝をバッジで示した参考資料です。神代の記述には多くの異伝・異説があります。&ensp;©じゅげむ由来記</p>
+</footer>
+
+<script>
+const SECS=[
+  {id:'s0',name:'天地開闢・神世七代',period:'天地の始まり',cls:'s0',range:[1,13]},
+  {id:'s1',name:'国生み・神生みの主要神',period:'イザナギ・イザナミの御子神',cls:'s1',range:[14,23]},
+  {id:'s2',name:'禊祓・三貴神',period:'黄泉国からの帰還',cls:'s2',range:[24,26]},
+  {id:'s3',name:'高天原の神々',period:'誓約・天石屋戸・使者神',cls:'s3',range:[27,38]},
+  {id:'s4',name:'出雲の神々',period:'素戔嗚〜大国主・国譲り',cls:'s4',range:[39,48]},
+  {id:'s5',name:'天孫降臨',period:'ニニギ・木花咲耶姫・海幸山幸',cls:'s5',range:[49,54]},
+  {id:'s6',name:'日向三代',period:'豊玉毘売〜神武天皇前夜',cls:'s6',range:[55,59]},
+];
+
+const GODS=[
+  /* ========== Section 0: 天地開闢・神世七代 ========== */
+  {n:1,name:'国常立尊',kana:'くにのとこたちのみこと',rel:'神世七代・第一神（独神）',
+   note:'天地開闢とともに最初に現れた独神（ひとりがみ）。性別を持たず、現れてすぐ身を隠した。「常立（とこたち）」は永遠に立ち続ける大地を意味する。日本書紀における神世七代の筆頭神。天地根元造化之神として神道の根本神の一つに位置づけられる。',
+   kojiki:'古事記では造化三神（天之御中主神・高御産巣日神・神産巣日神）と別天つ神五柱が先に出現し、その後に神世七代が続く構成。「国之常立神」として七代の中に含まれる点は共通だが、順序・位置づけが大きく異なる。',
+   badges:['hitori']},
+  {n:2,name:'国狭槌尊',kana:'くにのさつちのみこと',rel:'神世七代・第二神（独神）',
+   note:'独神として現れ、すぐ身を隠した。「狭槌（さつち）」は大地が固まり小さく詰まる意とも解される。',
+   badges:['hitori']},
+  {n:3,name:'豊斟渟尊',kana:'とよくむぬのみこと',rel:'神世七代・第三神（独神）',
+   note:'独神として現れ、身を隠した。「豊斟渟（とよくむぬ）」は豊かに澄んだ水が満ちる意とも解される。最後の独神で、次の代から夫婦神の時代となる。',
+   badges:['hitori']},
+  {n:4,name:'泥土煮尊',kana:'うひぢにのみこと',rel:'神世七代・第四代（夫神）',
+   note:'神世七代の第四代・男神。沙土煮尊と夫婦をなす。「泥土（ウヒヂ）」は大地の泥土が凝り固まるさまを表す。',
+   badges:['meo_m']},
+  {n:5,name:'沙土煮尊',kana:'すひぢにのみこと',rel:'神世七代・第四代（妻神）',
+   note:'神世七代の第四代・女神。泥土煮尊と夫婦。「沙土（スヒヂ）」は砂土が固まる意。',
+   badges:['meo_f']},
+  {n:6,name:'角樴尊',kana:'つのぐいのみこと',rel:'神世七代・第五代（夫神）',
+   note:'神世七代の第五代・男神。活樴尊と夫婦。「角樴（ツノグイ）」は植物の芽が大地を突き出るさまを表すとも解される。',
+   badges:['meo_m']},
+  {n:7,name:'活樴尊',kana:'いくぐいのみこと',rel:'神世七代・第五代（妻神）',
+   note:'神世七代の第五代・女神。角樴尊と夫婦。「活樴（イクグイ）」は生命力あふれる植物の意。',
+   badges:['meo_f']},
+  {n:8,name:'意富斗能地尊',kana:'おおとのじのみこと',rel:'神世七代・第六代（夫神）',
+   note:'神世七代の第六代・男神。大斗乃弁尊と夫婦。「意富斗能地（オオトノジ）」は大きな土地の主の意とも解される。',
+   badges:['meo_m']},
+  {n:9,name:'大斗乃弁尊',kana:'おおとのべのみこと',rel:'神世七代・第六代（妻神）',
+   note:'神世七代の第六代・女神。意富斗能地尊と夫婦。「大斗乃弁（オオトノベ）」は大地の女の意とも。',
+   badges:['meo_f']},
+  {n:10,name:'面足尊',kana:'おもだるのみこと',rel:'神世七代・第七代（夫神）',
+   note:'神世七代の第七代・男神。惶根尊と夫婦。「面足（おもだる）」は顔形・形態が整い完備した意。イザナギ・イザナミの一世代前の神。',
+   badges:['meo_m']},
+  {n:11,name:'惶根尊',kana:'あやかしこねのみこと',rel:'神世七代・第七代（妻神）',
+   note:'神世七代の第七代・女神。面足尊と夫婦。「惶根（あやかしこね）」は畏れ多い大地の意とも。この夫婦の次代がいよいよイザナギ・イザナミとなる。',
+   badges:['meo_f']},
+  {n:12,name:'伊弉諾尊',kana:'いざなぎのみこと',rel:'神世七代・第八代（夫神）・国生みの父神',
+   note:'国生み・神生みを行った父神。伊弉冉尊と夫婦となり、天の沼矛で海をかき混ぜ淤能碁呂島を作り大八洲（日本列島）と無数の神々を生んだ。妻の死後、黄泉国へ赴くも穢れを見て逃げ帰り、筑紫の日向で禊を行い三貴神（アマテラス・ツクヨミ・スサノオ）を生んだ。淡路島の幽宮（かくりのみや）に鎮まるとされ、淡路市の伊弉諾神宮で祀られる。',
+   kojiki:'古事記では「伊邪那岐命」。禊の場所が「筑紫の日向の橘の小門の阿波岐原」と明記される。黄泉国でイザナミの腐敗した姿を見て逃げる場面の描写が生々しく、モモの実でイザナミ軍を撃退するくだりは古事記特有。',
+   issho:'日本書紀一書には禊の場所・順序・生まれる神の名に若干の違いがある。',
+   badges:['meo_m','kojiki','issho']},
+  {n:13,name:'伊弉冉尊',kana:'いざなみのみこと',rel:'神世七代・第八代（妻神）・国生みの母神',
+   note:'国生み・神生みの母神。火神・軻遇突智を生んだ際の火傷が原因で死亡し黄泉国の主となった。夫・イザナギが訪れるも変わり果てた姿を見られ激怒し追いかけた。黄泉比良坂での対峙で「一日千人を殺す」と誓い、イザナギが「一日千五百人を生む」と返した——これが生と死の均衡の起源神話とされる。',
+   kojiki:'古事記では「伊邪那美命」。黄泉国の腐敗した体に八種の雷神が宿るとされる描写が詳細。追いかける「よもつひらさか」の場面の緊張感は古事記の方が際立つ。',
+   badges:['meo_f','kojiki']},
+
+  /* ========== Section 1: 国生み・神生みの主要神 ========== */
+  {n:14,name:'蛭児',kana:'ひるこ',rel:'イザナギ・イザナミの子（不成功）',
+   note:'国生みの最初の子。骨格が定まらぬ不具として生まれ、葦の船に乗せて流された（棄て子）。後に西宮（兵庫）を中心にえびす神（恵比須・夷三郎）と同一視され、商売繁盛・福の神として全国で信仰される。三年経っても足が立たなかったとされる。',
+   kojiki:'古事記では「水蛭子（ひるこ）」と書く。葦船に乗せて流した点は共通。',
+   badges:['ko','kojiki']},
+  {n:15,name:'淡島',kana:'あわしま',rel:'イザナギ・イザナミの子（不成功）',
+   note:'国生みの二番目の失敗作。子の数には数えないとされた（日本書紀）。「淡洲（あわしま）」とも書く。後に粟島信仰（女性・裁縫の守護）と結びつく場合がある。',
+   badges:['ko']},
+  {n:16,name:'大山祇神',kana:'おおやまつみのかみ',rel:'神生みの神（山）',
+   note:'山の神の総称・最高神。後に木花咲耶姫・岩長姫の父となる重要な神。全国の三嶋大社（静岡）・大山祇神社（愛媛）の主祭神。山・木・鉱山の守護神として広く信仰される。「祇（つみ）」は霊威の意。',
+   kojiki:'古事記では「大山津見神（おおやまつみのかみ）」。木花咲耶姫との親子関係は両書共通。',
+   badges:['ko','kojiki']},
+  {n:17,name:'大綿津見神',kana:'おおわたつみのかみ',rel:'神生みの神（海）',
+   note:'海の神の最高神。後の神話で山幸彦・豊玉毘売・玉依毘売が住む海神宮の主ともされる。住吉大社・海神社（兵庫）等で祀られる。「綿（わた）」は海の古語。航海・漁業の守護神として信仰が篤い。',
+   kojiki:'古事記でも「大綿津見神」と同じ表記。山幸彦の訪れた海神宮の主として神話後半に再登場する。',
+   badges:['ko','kojiki']},
+  {n:18,name:'速秋津日子神',kana:'はやあきつひこのかみ',rel:'神生みの神（河口・湾）',
+   note:'川の河口・湾の神。速秋津比売神と夫婦をなす。この夫婦からさらに泡沫・水の神・風の神など多くの自然神が生まれたとされる（古事記）。',
+   badges:['ko','meo_m']},
+  {n:19,name:'大宜都比売神',kana:'おおげつひめのかみ',rel:'神生みの神（食物）',
+   note:'食物神。日本書紀では素戔嗚尊に殺され、その死体の各部位から稲・麦・大豆・小豆・粟・稗などの五穀が生まれたとされる。農業・食の起源神。阿波国（徳島）の忌部氏と深い関係を持つ。',
+   kojiki:'古事記では「大気都比売神（おおけつひめのかみ）」として同様に殺される神話を持つ。日本書紀の「保食神（ウケモチノカミ）」と同一神とも解される。死体から穀物が生まれる「穀物起源神話」の典型。',
+   badges:['ko','kojiki']},
+  {n:20,name:'軻遇突智',kana:'かぐつち',rel:'神生みの神（火）・イザナミ死亡の原因神',
+   note:'火神。その誕生の際の火傷でイザナミが死亡した。怒ったイザナギが十握剣（とつかのつるぎ）で斬り殺し、その血・死体から多くの神（火雷神・大山祇神系統など）が生まれた。「軻遇（かぐ）」は火が輝く意。愛宕神社（京都）の火防の神として信仰される。',
+   kojiki:'古事記では「火之夜藝速男神」「火之炫毘古神」「火之迦具土神」など多様な名を持つ。愛宕神社の祭神（迦具土神）として現代も信仰される。',
+   badges:['ko','kojiki']},
+  {n:21,name:'罔象女神',kana:'みづはのめのかみ',rel:'神生みの神（水）',
+   note:'水の女神。日本書紀ではイザナミの尿から生まれたとされる。「罔象（みづは）」は水が動くさま。全国の水神・雨乞い信仰と関係が深い。丹生川上神社（奈良）の祭神の一つとも。',
+   badges:['ko']},
+  {n:22,name:'埴山姫神',kana:'はにやまひめのかみ',rel:'神生みの神（土・粘土）',
+   note:'土・粘土の女神。日本書紀ではイザナミの大便から生まれたとされる。「埴（はに）」は粘土。農業・陶芸の守護神とされる。埴輪（はにわ）の語源とも関係するとされる。',
+   badges:['ko']},
+  {n:23,name:'稚産霊',kana:'わくむすびのかみ',rel:'食物神（穀物起源の系譜）',
+   note:'若々しい穀物成長の神。日本書紀一書では保食神の死体から穀物が生まれる際の系譜に位置づけられる。頭に蚕・眉に蚕・目に粟などが生えるという特異な神話的描写がある。農業・養蚕の守護神。',
+   issho:'日本書紀一書の独自記述。食物起源神話のバリエーションとして重要な位置を占める。',
+   badges:['ko','issho']},
+
+  /* ========== Section 2: 禊祓・三貴神 ========== */
+  {n:24,name:'天照大神',kana:'あまてらすおおみかみ',rel:'三貴神・最上位（太陽・高天原の主）',
+   note:'イザナギが黄泉国から帰り左目を洗った際に生まれた太陽神・高天原の主宰神。素戔嗚の乱暴に怒り天石屋戸（あまのいわやど）に隠れ世界が暗闇となったが、神々の策謀と天宇受売命の舞で再び現れた。天孫ニニギに三種の神器と葦原中国の統治を命じた皇祖神。伊勢神宮内宮の主祭神。',
+   kojiki:'古事記では「天照大御神」。「大日孁貴（おおひるめのむち）」という別名も日本書紀に記される。誓約（うけい）での子の帰属判定の解釈が両書で若干異なる。',
+   badges:['ko','kojiki']},
+  {n:25,name:'月読尊',kana:'つくよみのみこと',rel:'三貴神・第二位（月・夜の食国）',
+   note:'イザナギが右目を洗った際に生まれた月の神。夜の食国（よるのおすくに）を治めるよう命じられた。保食神（ウケモチノカミ）を殺したため昼夜が分かれたとされる。三貴神中で神話上の活躍が最も少なく謎が多い神。伊勢の月読宮・松尾大社（京都）等で祀られる。',
+   kojiki:'古事記では「月読命」。日本書紀ほど保食神殺しの逸話が詳しくない。両書ともに月読の描写が少ない点は研究者の注目を集める。',
+   badges:['ko','kojiki']},
+  {n:26,name:'素戔嗚尊',kana:'すさのおのみこと',rel:'三貴神・第三位（嵐・海・出雲）',
+   note:'イザナギが鼻を洗った際に生まれた嵐・海の神。根の国（黄泉）に住む母・イザナミを慕い泣き続けたため高天原を追放された。出雲でヤマタノオロチを退治し奇稲田姫を妻とし、その尾から草薙剣（天叢雲剣）を得た。「八雲立つ出雲八重垣…」は現存最古の和歌の一つとも称される。出雲大社・八坂神社等の主祭神。',
+   kojiki:'古事記では「建速須佐之男命」。高天原での乱暴（天照の機屋の破壊・畔の水路の破壊など）の描写が詳細。スサノオの出雲における神話と子孫系譜が大きく展開される。',
+   badges:['ko','kojiki']},
+
+  /* ========== Section 3: 高天原の神々 ========== */
+  {n:27,name:'天忍穂耳命',kana:'あめのおしほみみのみこと',rel:'アマテラスの子（誓約・天孫降臨の前段）',
+   note:'アマテラスとスサノオの誓約（うけい）でスサノオの剣から生まれたアマテラスの子。本来は天孫降臨の候補だったが、その間に御子・ニニギが生まれたため代わりにニニギが降臨した。万幡豊秋津師比売命と結婚しニニギを生んだ天孫の直接の父神。',
+   kojiki:'古事記では「正勝吾勝勝速日天之忍穂耳命」という長名を持つ。',
+   badges:['ko','kojiki']},
+  {n:28,name:'天穂日命',kana:'あめのほひのみこと',rel:'アマテラスの子（誓約）・出雲国造の祖',
+   note:'誓約でスサノオの剣から生まれたアマテラスの子。大国主のもとへ使者として派遣されたが三年間報告を怠り大国主に仕えてしまった（帰順）。出雲国造（出雲大社の神職の家）の祖神。野見宿禰・菅原道真を輩出した土師氏の祖とも伝わる。',
+   badges:['ko']},
+  {n:29,name:'多紀理毘売命',kana:'たきりびめのみこと',rel:'スサノオ系統（誓約）・宗像三女神',
+   note:'誓約でアマテラスの勾玉から生まれた宗像三女神の一柱。「沖津宮」（沖ノ島・福岡）に祀られる。日本書紀では「田心姫（たごりひめ）」とも記される。海上安全の女神。沖ノ島は2017年世界文化遺産登録。',
+   kojiki:'古事記では「奥津島比売命」とも。宗像氏（胸形君）の祖神とされる。',
+   badges:['ko','kojiki']},
+  {n:30,name:'狭依毘売命',kana:'さよりびめのみこと',rel:'スサノオ系統（誓約）・宗像三女神',
+   note:'誓約でアマテラスの勾玉から生まれた宗像三女神の一柱。「中津宮」（大島・宗像）に祀られる。日本書紀では「湍津姫（たぎつひめ）」とも記される。',
+   badges:['ko']},
+  {n:31,name:'多岐都比売命',kana:'たぎつひめのみこと',rel:'スサノオ系統（誓約）・宗像三女神',
+   note:'誓約でアマテラスの勾玉から生まれた宗像三女神の一柱。「辺津宮」（宗像市田島・現・宗像大社）に祀られる。宗像大社は航海の守護神として古来から朝廷・武家の崇敬を集めた。日本書紀では「市杵嶋姫（いちきしまひめ）」とも記される。',
+   kojiki:'古事記でも宗像三女神として同様に描かれる。厳島神社（広島）の祭神としても習合された。',
+   badges:['ko','kojiki']},
+  {n:32,name:'天宇受売命',kana:'あめのうずめのみこと',rel:'高天原の神（芸能・鎮魂）',
+   note:'天石屋戸の前で神懸かりして踊り、神々を笑わせ天照大神を岩戸から引き出すきっかけを作った芸能の祖神。天孫降臨にも先導者として同行し猿田彦神と交渉した。猿田彦の妻になったとも伝わる。「鎮魂の神」「芸能の神」として現代も広く信仰される。',
+   kojiki:'古事記でも同様に記されるが、胸を露わにして踊った描写が詳細。猿田彦に「なぜここにいるか」を問い詰める場面が劇的。',
+   badges:['ko','kojiki']},
+  {n:33,name:'思金神',kana:'おもいかねのかみ',rel:'高天原の神（知恵）',
+   note:'高御産巣日神（タカミムスビ）の子。天石屋戸隠れの際に打開策を考案した知恵の神。天孫降臨にも同行した。「万事を知慮する（思いかねる）神」の意で、学問・受験の神として大阪府枚岡神社などで祀られる。',
+   badges:['ko']},
+  {n:34,name:'天児屋命',kana:'あめのこやねのみこと',rel:'高天原の神（祝詞・祭祀）',
+   note:'天石屋戸の前で祝詞（ふとまに）を唱えた祭祀神。中臣氏・藤原氏の祖神。春日大社（奈良）の主祭神の一柱。天孫降臨に同行した伴神（五伴緒・いつとものを）の一神。',
+   badges:['ko']},
+  {n:35,name:'布刀玉命',kana:'ふとだまのみこと',rel:'高天原の神（神具・祭祀）',
+   note:'天石屋戸の際に賢木（さかき）を持ち鏡・玉を飾り付けた神。忌部（いんべ）氏の祖神。天孫降臨に同行した五伴緒の一神。',
+   badges:['ko']},
+  {n:36,name:'天手力男神',kana:'あめのたぢからおのかみ',rel:'高天原の神（力）',
+   note:'岩戸の脇に隠れて待ち、わずかに開いた天石屋戸を力ずくで引き開け天照大神を引き出した力の神。引き開けた岩戸を投げ飛ばすと信濃国に落ち戸隠山（長野県・戸隠神社）となったとも伝わる。',
+   badges:['ko']},
+  {n:37,name:'経津主神',kana:'ふつぬしのかみ',rel:'国譲りの使者（高天原から葦原中国へ）',
+   note:'磐裂神の子とも。剣の神。日本書紀では建御雷神とともに（あるいは先に）葦原中国へ派遣されて国譲り交渉を行った使者神。「経津（ふつ）」は剣が風を切る鋭い音の意とも。香取神宮（千葉）の主祭神。',
+   kojiki:'古事記では経津主神の活躍は記されず、建御雷神（タケミカヅチ）が主役として単独で活躍する。古事記と日本書紀で大きな違いが見られる神の一柱。',
+   badges:['ko','kojiki']},
+  {n:38,name:'天若日子',kana:'あめのわかひこ',rel:'国譲りの使者（失敗・死）',
+   note:'高御産巣日神の子。大国主のもとへ使者として派遣されたが大国主の娘・下照姫と結婚し八年間報告しなかった。天から遣わされた雉（なき女）を弓で射殺したところ、その矢が返し矢となり自らに当たって死んだ（天若日子神話）。日本の「死の悲しみと喪礼」の原型的神話とも解される。',
+   kojiki:'古事記でも「天若日子（アメノワカヒコ）」として同様の神話が語られる。葬礼の様子（天からの弔いと八日八夜の服喪）が詳しく描かれる。',
+   badges:['ko','kojiki']},
+
+  /* ========== Section 4: 出雲の神々 ========== */
+  {n:39,name:'奇稲田姫',kana:'くしなだひめ',rel:'スサノオの妻（肥河の神娘）',
+   note:'出雲・肥河（斐伊川）沿いの足名椎・手名椎の末娘。ヤマタノオロチの生贄として選ばれていたところをスサノオに救われ妻となった。「奇（くし）」は霊妙な、「稲田」は稲の豊穣を象徴する。スサノオはこの時「八雲立つ出雲八重垣…」と詠んだ。',
+   kojiki:'古事記では「櫛名田比売（くしなだひめ）」。足名椎命・手名椎命の娘として描かれる点は同じ。',
+   badges:['ko','kojiki']},
+  {n:40,name:'八俣遠呂知',kana:'やまたのおろち',rel:'素戔嗚に退治される大蛇',
+   note:'頭が八つ・尾が八つある巨大な大蛇。体は八峰八谷に及び腹は血でただれ、体には苔・杉・ヒノキが生えていたとされる。毎年乙女を食い続けた。スサノオが八塩折（やしおり）の酒を飲ませ酔わせ十握剣で斬り殺した。その尾から出た剣が「天叢雲剣（草薙剣）」——三種の神器の一つ。斐伊川の洪水・製鉄を神話化したとも解釈される。',
+   issho:'日本書紀では体に苔・杉・ヒノキが生えているとの描写（一書）。古事記では「八俣遠呂智」と表記。',
+   badges:['issho','kojiki']},
+  {n:41,name:'五十猛神',kana:'いそたけるのかみ',rel:'スサノオの子（木の神）',
+   note:'スサノオの子。朝鮮半島（新羅）から木の種子を持ち来て日本全土に植えたとされる「木の神」。和歌山県の伊太祁曽神社（いたきそじんじゃ）の主祭神。林業・木材産業の守護神として信仰される。',
+   badges:['ko']},
+  {n:42,name:'大国主神',kana:'おおくにぬしのかみ',rel:'スサノオの六世孫・出雲の主神',
+   note:'出雲の国作りの主神。別名が多く（大穴牟遅神・葦原醜男・八千矛神・大物主神など）、その多様さが各地の信仰の習合を示す。因幡の白兎神話でウサギを助け、八十神に迫害されながらも国作りを成し遂げ、少彦名命と協力した。最終的に国譲りを承諾し幽冥界を治める神となった。縁結び・医療・農業・商業の神。出雲大社の主祭神。',
+   kojiki:'古事記では「大国主神」が正名。スサノオの根の国訪問・試練の場面が詳細で、須勢理毘売との恋愛・逃避行が印象的に描かれる。八十神に殺され蘇生する話は古事記特有の場面。',
+   issho:'日本書紀では「大己貴神（おおなむち）」の名が主に使われ、一書によって多様な物語バリエーションがある。',
+   badges:['ko','kojiki','issho']},
+  {n:43,name:'少彦名命',kana:'すくなびこなのみこと',rel:'大国主の国作りのパートナー',
+   note:'高御産巣日神の子とされる小さな神。天之羅摩船（あまのかがみのふね）に乗りガガイモの葉を衣として流れ着き、大国主の国作りを助けた。温泉・医薬・酒造・農業の神。途中で粟の茎で弾き飛ばされ常世国（とこよのくに）へ去ったとされる。道後温泉・三輪山等の伝承と関係する。',
+   kojiki:'古事記でも同様に記されるが常世国へ去る場面の描写が若干異なる。大国主との協力関係の詳細も古事記の方が豊富。',
+   badges:['ko','kojiki']},
+  {n:44,name:'事代主神',kana:'ことしろぬしのかみ',rel:'大国主の子（国譲りに承諾）',
+   note:'大国主の子（長男）。国譲りの際、釣りをしていたところを呼び出され葦原中国を天津神へ譲ることに同意し「天逆手（あまのさかて）」を打って海に沈んだ。商売・恵比須神との習合が強く、西宮神社・三嶋大社（静岡）等で信仰される。',
+   kojiki:'古事記でも国譲りへの同意場面は記される。',
+   badges:['ko','kojiki']},
+  {n:45,name:'建御名方神',kana:'たけみなかたのかみ',rel:'大国主の子（国譲りに抵抗）',
+   note:'大国主の子（次男）。唯一国譲りに抵抗し、建御雷神と力比べをして敗れ諏訪湖（長野）に逃げ込み「諏訪の地を出ない」と誓った。諏訪大社（上社・下社）の主祭神で、武神・風神・狩猟の神として長野県で特に篤く信仰される。',
+   kojiki:'古事記にのみ記される神で、日本書紀本文には登場しない。古事記の中でも特異な存在感を持つ。',
+   badges:['ko','kojiki']},
+  {n:46,name:'建御雷神',kana:'たけみかづちのかみ',rel:'国譲りの使者（高天原から派遣）',
+   note:'軻遇突智が斬られた際の血から生まれた剣・雷の神。経津主神とともに葦原中国に降り国譲り交渉を行い、大国主の承諾を得た。鹿島神宮（茨城）の主祭神。藤原氏が春日大社に勧請したことで「春日の神」としても広く信仰される。',
+   issho:'日本書紀では経津主神が先遣される一書もある。古事記では建御雷神が事実上の単独主役として活躍する。',
+   badges:['ko','issho']},
+  {n:47,name:'大物主神',kana:'おおものぬしのかみ',rel:'大国主の和魂（三輪山の神）',
+   note:'大国主神の和魂（にぎたま）あるいは別神とも解される三輪山（奈良）の神。崇神天皇の時代、疫病が流行した際「我を大田田根子（おおたたねこ）に祀らせよ」という神託があり疫病が収まった（日本書紀・崇神紀）。大神神社（おおみわじんじゃ）の御神体が三輪山そのもの。',
+   issho:'日本書紀一書では大国主と大物主を別神として描く場合がある。大国主の国作りの段階で「海から光って来た神」として登場する記述もある。',
+   badges:['issho','kojiki']},
+  {n:48,name:'猿田彦神',kana:'さるたひこのかみ',rel:'天孫降臨の道案内神',
+   note:'天孫降臨の際、天の八衢（やちまた）に立ちニニギ一行を待ち、伊勢の五十鈴川の川上まで案内した道ひらきの神。鼻が高く背が高く赤ら顔で目がホオズキのように輝いたとされる。交通・旅行・道ひらきの守護神。伊勢の椿大神社・猿田彦神社の主祭神。天宇受売命の夫となったとも伝わる。',
+   kojiki:'古事記でも道案内神として登場。天宇受売命が名前を問い交渉した場面が詳細。その後、伊勢に留まり漁をしていたという後日談がある。',
+   badges:['ko','kojiki']},
+
+  /* ========== Section 5: 天孫降臨 ========== */
+  {n:49,name:'万幡豊秋津師比売命',kana:'よろづはたとよあきつしひめのみこと',rel:'天忍穂耳命の妻・ニニギの母',
+   note:'高御産巣日神（タカミムスビ）の娘。天忍穂耳命と結婚し瓊瓊杵尊（ニニギ）を生んだ。「万幡豊秋津（よろづはたとよあきつ）」は万のはたなす豊かな秋の意とも。天孫降臨の主役・ニニギの母神として重要な位置を占める。',
+   badges:['ko']},
+  {n:50,name:'瓊瓊杵尊',kana:'ににぎのみこと',rel:'天照大神の孫・天孫降臨の主役',
+   note:'天照大神の孫（天忍穂耳命の子）。三種の神器（八咫鏡・八尺瓊勾玉・草薙剣）と五伴緒（いつとものを）の神々を率いて日向の高千穂の峰に降臨した（天孫降臨）。木花咲耶姫と結婚し日向三代の系統を開いた。霧島神宮（鹿児島）の主祭神。',
+   kojiki:'古事記では「天邇岐志国邇岐志天津日高日子番能邇邇芸命」という長名を持つ。',
+   issho:'日本書紀では降臨先が「筑紫の日向の槵日の高千穂のくじふる峰」とされる。現在の高千穂（宮崎）と霧島（鹿児島）いずれかについて諸説が続く。',
+   badges:['ko','kojiki','issho']},
+  {n:51,name:'木花咲耶姫',kana:'このはなさくやひめ',rel:'ニニギの妻（大山祇神の娘）',
+   note:'大山祇神の娘。桜の花のように美しい女神。姉・岩長姫とともにニニギへ差し出されたが姉は外見を嫌われて返された。一夜で孕んだことをニニギに疑われ、産屋を燃やして三柱の子（海幸彦・火須勢理命・山幸彦）を生んだ（火中出産）。富士山の神として浅間神社系（全国約1300社）で祀られる。桜・農業・機織りの神。',
+   kojiki:'古事記では「木花之佐久夜毘売」。姉「石長比売」が醜かったため返されたという記述は両書共通。人の命が短くなった起源神話として重要。',
+   badges:['ko','kojiki']},
+  {n:52,name:'岩長姫',kana:'いわながひめ',rel:'木花咲耶姫の姉（人の寿命の起源神話）',
+   note:'大山祇神の長女。ニニギへの縁組みの際、妹の木花咲耶姫とともに差し出されたが外見を嫌われて返された。大山祇は「岩のように永遠不変の命（岩長姫）と花のように繁栄する命（木花咲耶姫）の両方を授けるために二人を差し出した」と嘆いた。ニニギが岩長姫を返したことで人の命は花のように短くなったとされる。',
+   kojiki:'古事記では「石長比売（いわながひめ）」。返されたことを恥じた神として描かれる。',
+   badges:['ko','kojiki']},
+  {n:53,name:'火照命（海幸彦）',kana:'ほでりのみこと',rel:'ニニギの子・長男',
+   note:'ニニギと木花咲耶姫の長男。海での漁を業とする「海幸彦（うみさちひこ）」。弟・山幸彦に釣り針を貸したが失わせてしまい争いに発展。最終的に山幸彦に服従することになった。南九州の「隼人（はやと）」の祖とされ、隼人の服属儀礼の起源神話ともなった。',
+   kojiki:'古事記では「火照命（ほでりのみこと）」。山幸彦との争い→海神宮訪問→帰還後の服属という流れは両書でほぼ一致する。',
+   badges:['ko','kojiki']},
+  {n:54,name:'火遠理命（山幸彦）',kana:'ほおりのみこと',rel:'ニニギの子・三男（末子）',
+   note:'ニニギと木花咲耶姫の三男（末子）。山での狩りを業とする「山幸彦（やまさちひこ）」。海神宮を訪れ豊玉毘売と結婚し、海の支配術（満干瓊・干瓊）を授かり帰還。呪術で兄・海幸彦を服従させた。日向三代の第一代。神武天皇の曾祖父。',
+   kojiki:'古事記では「火遠理命（ほおりのみこと）」。海神宮での描写が詳細で豊玉毘売との恋愛・出産・別れの場面が印象的に語られる。',
+   badges:['ko','kojiki']},
+
+  /* ========== Section 6: 日向三代 ========== */
+  {n:55,name:'豊玉毘売',kana:'とよたまびめ',rel:'山幸彦の妻（海神の娘）・日向三代の母',
+   note:'海神（大綿津見神）の娘。山幸彦（ホオリ）の妻となり鵜葺草葺不合命（ウガヤフキアエズ）を出産。産屋では本来の姿（大きな鰐・鮫）を見られないよう籠もったが覗かれてしまい、恥じて産後に海へ帰った。後に歌を贈り訣別したとされる切ない神話。',
+   kojiki:'古事記では本来の姿が「八尋和邇（やひろわに）」＝大きな鰐とされる。産後の歌のやり取り（豊玉毘売の歌・山幸彦の返歌）が詳細に描かれる。',
+   badges:['ko','kojiki']},
+  {n:56,name:'鵜葺草葺不合命',kana:'うがやふきあえずのみこと',rel:'日向三代・第二代',
+   note:'山幸彦（ホオリ）と豊玉毘売の子。鵜の羽で葺いた産屋の屋根が完成しないうちに生まれたためこの名が付いた。叔母・玉依毘売と結婚し神武天皇ほか四子をもうけた。日向（宮崎）を拠点とした。鵜戸神宮（宮崎県日南市）の主祭神。',
+   kojiki:'古事記では「天津日高日子波限建鵜葺草葺不合命」という長名を持つ。母・豊玉毘売が出産後に「赤玉の歌」を贈ったとされる記述がある。',
+   badges:['ko','kojiki']},
+  {n:57,name:'玉依毘売',kana:'たまよりびめ',rel:'鵜葺草葺不合命の妻（豊玉毘売の妹）・神武天皇の母',
+   note:'豊玉毘売の妹。産後に海へ帰った姉に代わり甥・ウガヤフキアエズを養育し後に妻となった。「玉依（たまより）」は霊魂（玉＝魂）が宿るという意で神聖な巫女的女性を示す語。神武天皇の母神。',
+   kojiki:'古事記でも「玉依毘売命」として同様に記される。',
+   badges:['ko','kojiki']},
+  {n:58,name:'彦五瀬命',kana:'ひこいつせのみこと',rel:'ウガヤフキアエズの子（神武の兄）',
+   note:'ウガヤフキアエズと玉依毘売の長男。神武東征に同行した兄で、熊野灘で長髓彦（ナガスネヒコ）の矢に傷を受けた。「太陽の方（東）へ向かって戦うのは不吉」として迂回策を提案。和歌山の竈山（かまやま）で亡くなった。竈山神社（和歌山市）に祀られる。',
+   badges:['ko']},
+  {n:59,name:'神倭伊波礼毘古命',kana:'かむやまといわれびこのみこと',rel:'ウガヤフキアエズの子・初代天皇（神武）',
+   note:'ウガヤフキアエズと玉依毘売の末子（四男）。日向を出発し熊野・吉野を経て大和（奈良）に至る東征を行い、橿原宮で即位した初代天皇（神武天皇）。神話と歴史の接点に立つ建国の祖。歴代天皇系統図（第1代）へと続く。',
+   kojiki:'古事記では「神倭伊波礼毘古命（かむやまといわれびこ）」。日本書紀では「神日本磐余彦尊（かむやまといわれびこのみこと）」。即位年BC660年は推定的記年で実在性には諸説ある。',
+   badges:['ko','kojiki']},
+];
+
+const BADGE_DEF={
+  hitori:{cls:'badge badge-hitori',t:'独'},
+  meo_m :{cls:'badge badge-meo_m', t:'夫'},
+  meo_f :{cls:'badge badge-meo_f', t:'妻'},
+  ko    :{cls:'badge badge-ko',    t:'子'},
+  kojiki:{cls:'badge badge-kojiki',t:'古'},
+  issho :{cls:'badge badge-issho', t:'一書'},
+};
+
+const INTRO_NOTES={
+  s0:'※古事記では「天之御中主神・高御産巣日神・神産巣日神」の造化三神と別天つ神五柱が先に出現し、その後に神世七代が続く。日本書紀では国常立尊から始まる神世七代を最初に置く点が大きく異なる。',
+  s2:'※イザナギが黄泉国から逃げ帰り、筑紫の日向で禊を行った際に三貴神が生まれた。左目を洗って天照大神、右目を洗って月読尊、鼻を洗って素戔嗚尊（日本書紀本文）。',
+  s3:'※誓約（うけい）：アマテラスとスサノオが互いの剣・玉から神を生み出し、その出自によって清明を証明しあった神話。ここで宗像三女神と多くの天孫系の神々が生まれた。',
+  s4:'※国譲り：大国主神が葦原中国（あしはらのなかつくに）の統治権を天津神側に譲った神話。これにより天孫降臨の前提が整った。',
+};
+
+function getSec(n){return SECS.find(s=>n>=s.range[0]&&n<=s.range[1]);}
+
+let activeN=null;
+
+function buildUI(){
+  const nav=document.getElementById('sec-nav');
+  const cont=document.getElementById('container');
+
+  SECS.forEach((sec,idx)=>{
+    const btn=document.createElement('button');
+    btn.className='sec-btn';
+    btn.textContent=sec.name;
+    btn.onclick=()=>document.getElementById('section-'+sec.id).scrollIntoView({behavior:'smooth',block:'start'});
+    nav.appendChild(btn);
+
+    const section=document.createElement('div');
+    section.className='sec-section';
+    section.id='section-'+sec.id;
+
+    const hdr=document.createElement('div');
+    hdr.className='sec-header '+sec.cls;
+    hdr.innerHTML=`${sec.name} <span>${sec.period}　No.${sec.range[0]}〜No.${sec.range[1]}</span>`;
+    section.appendChild(hdr);
+
+    if(INTRO_NOTES[sec.id]){
+      const note=document.createElement('div');
+      note.className='intro-note';
+      note.textContent=INTRO_NOTES[sec.id];
+      section.appendChild(note);
+    }
+
+    const grid=document.createElement('div');
+    grid.className='god-grid';
+
+    const detail=document.createElement('div');
+    detail.className='detail-panel';
+    detail.id='detail-'+sec.id;
+
+    GODS.filter(g=>g.n>=sec.range[0]&&g.n<=sec.range[1]).forEach(god=>{
+      const card=document.createElement('div');
+      card.className='god-card';
+      card.id='gcard-'+god.n;
+
+      const bs=(god.badges||[]).map(k=>BADGE_DEF[k]?`<span class="${BADGE_DEF[k].cls}">${BADGE_DEF[k].t}</span>`:'').join('');
+      card.innerHTML=`<div class="god-no">No.${god.n}</div><div class="god-name">${god.name}</div><div class="god-rel">${god.rel}</div>${bs?`<div class="god-badges">${bs}</div>`:''}`;
+
+      card.onclick=()=>{
+        const same=(activeN===god.n);
+        document.querySelectorAll('.god-card').forEach(c=>c.classList.remove('active'));
+        document.querySelectorAll('.detail-panel').forEach(d=>d.classList.remove('open'));
+        if(same){activeN=null;return;}
+        activeN=god.n;
+        card.classList.add('active');
+
+        let html=`<div class="detail-name">${god.name}<span style="font-size:12px;font-weight:400;color:var(--tx2)">　${god.kana}</span></div>`;
+        html+=`<div class="detail-row"><span class="detail-label">区分</span><span>${getSec(god.n).name}</span></div>`;
+        html+=`<div class="detail-row"><span class="detail-label">関係</span><span>${god.rel}</span></div>`;
+        html+=`<div class="detail-row"><span class="detail-label">日本書紀</span><span style="flex:1;line-height:1.6">${god.note}</span></div>`;
+        if(god.kojiki){
+          html+=`<div class="detail-sub"><span style="font-weight:500;color:var(--tx1)">▼ 古事記の異伝：</span><br>${god.kojiki}</div>`;
+        }
+        if(god.issho){
+          html+=`<div class="detail-sub"><span style="font-weight:500;color:var(--tx1)">▼ 日本書紀・一書：</span><br>${god.issho}</div>`;
+        }
+        detail.innerHTML=html;
+        detail.classList.add('open');
+      };
+
+      grid.appendChild(card);
+    });
+
+    section.appendChild(grid);
+    section.appendChild(detail);
+    cont.appendChild(section);
+  });
+}
+
+buildUI();
+</script>
+</body>
+</html>
